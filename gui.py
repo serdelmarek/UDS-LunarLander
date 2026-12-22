@@ -192,7 +192,7 @@ class LunarLanderApp:
         self.setup_btn = tk.Button(btn_row, text="Nastaviť (S)", width=10, command=self.setup)
         self.setup_btn.pack(side=tk.LEFT, padx=(0, 2))
 
-        self.go_btn = tk.Button(btn_row, text="Štart (G)", width=8, command=self.toggle_go)
+        self.go_btn = tk.Button(btn_row, text="Štart (G)", width=14, command=self.toggle_go)
         self.go_btn.pack(side=tk.LEFT, padx=2)
 
         self.step_btn = tk.Button(btn_row, text="Krok", width=5, command=self.step_once)
