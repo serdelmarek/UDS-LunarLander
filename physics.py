@@ -1,4 +1,4 @@
-"""Jednoduchá Eulerova fyzika pre Lunar Lander, počítaná v každom časovom kroku (bez atmosféry)."""
+"""Jednoduchá Eulerova fyzika s výpočtom v každom časovom kroku a konečnou spotrebou paliva."""
 
 import math
 
@@ -7,15 +7,16 @@ from controls import Controls
 from lander import Lander
 
 
-def step_physics(
+def step_physics(	
     lander: Lander,
     controls: Controls,
     gravity: float = config.DEFAULT_GRAVITY,
     thrust_amount: float = config.DEFAULT_THRUST_AMOUNT,
     rotate_speed: float = config.ROTATE_SPEED,
+    fuel_consumption: float = config.FUEL_CONSUMPTION,
     canvas_width: int = config.CANVAS_WIDTH,
 ) -> None:
-    """Posuňte polohu, rýchlosť a uhol pristávacieho modulu o jeden jednoduchý krok."""
+    """Posuňte polohu, rýchlosť, uhol a množstvo paliva pristávacieho modulu o jeden jednoduchý krok."""
     # 1. Otáčanie pomocou ovládacích prvkov vľavo/vpravo
     if controls.left and not controls.right:
         lander.angle -= rotate_speed
@@ -26,11 +27,12 @@ def step_physics(
     # 2. Konštantná gravitácia smerom nadol (obrazovka Y rastie smerom nadol)
     lander.vy += gravity
 
-    # 3. Hlavný motor tlačí v smere, kam mieri špička pristávacieho modulu (0° = nahor).
-    if controls.thrust:
+    # 3. Hlavný motor tlačí na prednú časť pristávacieho modulu, kým je k dispozícii palivo.
+    if controls.thrust and lander.fuel > 0:
         rad = math.radians(lander.angle)
         lander.vx += math.sin(rad) * thrust_amount
         lander.vy -= math.cos(rad) * thrust_amount
+        lander.fuel = max(0.0, lander.fuel - fuel_consumption)
         lander.thrusting = True
     else:
         lander.thrusting = False
