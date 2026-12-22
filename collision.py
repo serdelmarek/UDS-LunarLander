@@ -2,6 +2,7 @@
 
 import config
 from lander import Lander
+from states import SimState
 from terrain import Terrain
 
 
@@ -35,15 +36,15 @@ def evaluate_landing(
 
     half_w = lander.width / 2
     if not terrain.is_on_pad(lander.x, half_w):
-        return "CRASHED", "Missed the blue landing pad!"
+        return SimState.CRASHED, "Minul modrú pristávaciu plošinu!"
 
     if abs(lander.angle) > max_angle:
-        return "CRASHED", f"Tilted too much ({lander.angle:.1f} deg)!"
+        return SimState.CRASHED, f"Príliš veľký náklon ({lander.angle:.1f}°)!"
 
     if abs(lander.vx) > max_speed_x or abs(lander.vy) > max_speed_y:
         return (
-            "CRASHED",
-            f"Hit too hard (vx={lander.vx:.2f}, vy={lander.vy:.2f})!",
+            SimState.CRASHED,
+            f"Prudký náraz (vx={lander.vx:.2f}, vy={lander.vy:.2f})!",
         )
 
-    return "LANDED", "Successful landing on the pad!"
+    return SimState.LANDED, "Úspešné pristátie na plošine!"
